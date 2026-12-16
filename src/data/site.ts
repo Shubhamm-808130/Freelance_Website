@@ -12,6 +12,7 @@ export interface Project {
   videoLabel?: string;
   secondaryVideoUrl?: string;
   secondaryVideoLabel?: string;
+  image?: string;
   accent: string;
 }
 
@@ -22,9 +23,9 @@ export interface FaqItem {
 
 export const siteConfig = {
   // Change your agency name & domain here anytime
-  name: "Solvik",
+  name: "AS DigitalWeb",
   tagline: "Full-Stack Web Engineering & Performance Growth",
-  url: "https://solvik.pages.dev",
+  url: "https://asdigitalweb.pages.dev",
   portfolioUrl: "https://shubhamm-808130.github.io/Portfolio/",
   email: "shubhamkr3006@gmail.com",
   phones: [
@@ -138,6 +139,7 @@ export const projects: Project[] = [
     outcome: "Live E-Commerce Store",
     stack: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
     liveUrl: "https://laddoostore.great-site.net/Myproject.php",
+    image: "/images/projects/sweets-store.jpg",
     accent: "#0F523A",
   },
   {
@@ -149,6 +151,7 @@ export const projects: Project[] = [
     outcome: "Offline Billing + GST + Inventory",
     stack: ["Electron.js", "React", "Node.js", "Express", "SQLite"],
     videoUrl: "https://youtu.be/XL1kER6QA9E",
+    image: "/images/projects/medibill-pro.jpg",
     accent: "#1E3A5F",
   },
   {
@@ -160,6 +163,7 @@ export const projects: Project[] = [
     outcome: "English + Hindi Typing Suite",
     stack: ["Electron.js", "Electron Builder", "HTML/CSS", "JavaScript", "Node.js", "LocalStorage"],
     videoUrl: "https://youtu.be/Mnrh_abyq7g",
+    image: "/images/projects/auratype.jpg",
     accent: "#C8552E",
   },
   {
@@ -174,6 +178,7 @@ export const projects: Project[] = [
     videoLabel: "Website Demo",
     secondaryVideoUrl: "https://youtu.be/4Fx3PY9z8-k",
     secondaryVideoLabel: "Admin Demo",
+    image: "/images/projects/varanasi-travel.jpg",
     accent: "#5C4033",
   },
 ];

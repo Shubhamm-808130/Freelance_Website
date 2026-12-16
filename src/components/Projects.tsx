@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { projects, Project, ProjectCategory } from "@/data/site";
@@ -115,23 +116,38 @@ export default function Projects() {
                   <LiftCard className="h-full">
                     <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E0D8] bg-white transition-all hover:border-[#141517] hover:shadow-lg">
                       <div
-                        className="relative flex h-48 flex-col justify-between p-6 text-[#F6F5F0]"
+                        className="relative flex h-56 flex-col justify-between overflow-hidden p-6 text-[#F6F5F0] sm:h-60"
                         style={{ backgroundColor: project.accent }}
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-xs opacity-80">
+                        {project.image && (
+                          <>
+                            <Image
+                              src={project.image}
+                              alt={`${project.title} illustration`}
+                              width={960}
+                              height={540}
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/35"
+                            />
+                          </>
+                        )}
+                        <div className="relative z-10 flex items-center justify-between">
+                          <span className="font-mono text-xs opacity-90 drop-shadow-sm">
                             PROJECT {project.id}
                           </span>
-                          <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm">
+                          <span className="rounded-full bg-black/35 px-3 py-1 text-xs font-medium backdrop-blur-md">
                             {project.category}
                           </span>
                         </div>
-                        <div className="flex items-end justify-between gap-3">
+                        <div className="relative z-10 flex items-end justify-between gap-3">
                           <div>
-                            <p className="font-mono text-xs uppercase tracking-wider opacity-80">
+                            <p className="font-mono text-xs uppercase tracking-wider opacity-85 drop-shadow-sm">
                               Highlight
                             </p>
-                            <p className="mt-1 text-xl font-semibold">
+                            <p className="mt-1 text-xl font-semibold drop-shadow-sm">
                               {project.outcome}
                             </p>
                           </div>
@@ -143,7 +159,7 @@ export default function Projects() {
                                 openVideo(project, project.videoUrl!, project.videoLabel)
                               }
                               aria-label={`Play demo video for ${project.title}`}
-                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-transform hover:scale-110 hover:bg-white hover:text-[#141517]"
+                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md transition-transform hover:scale-110 hover:bg-white hover:text-[#141517]"
                             >
                               ▶
                             </button>
