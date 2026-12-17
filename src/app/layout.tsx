@@ -87,6 +87,8 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: siteConfig.name,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/images/logo.jpg`,
+    image: `${siteConfig.url}/images/og-preview.jpg`,
     email: siteConfig.email,
     telephone: "+91-80813-05371",
     address: {
