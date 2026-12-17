@@ -26,18 +26,31 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} — Full-Stack Web Development, SEO & Paid Ads`,
+  title: `${siteConfig.name} — Full-Stack Web Development, SEO & Paid Ads Agency`,
   description:
-    "Shubham Kumar & Arvind Kr. Patel build fast Next.js websites and run high-intent SEO, Meta Ads, and Google Ads campaigns for growing businesses.",
+    "AS DigitalWeb (Lanka, Varanasi) — Shubham Kumar & Arvind Kr. Patel build fast Next.js websites, e-commerce stores, desktop software, and high-ROAS SEO, Meta Ads & Google Ads.",
   keywords: [
-    "Full-Stack Web Development",
-    "Next.js Freelance Agency",
-    "Technical SEO",
-    "Meta Ads Specialist",
+    "AS DigitalWeb",
+    "Website Developer in Varanasi",
+    "Web Development Agency Varanasi",
+    "Full-Stack Web Development India",
+    "Next.js Freelance Developer",
+    "React and Node.js Developer",
+    "E-Commerce Website Development",
+    "Desktop App Development Electron.js",
+    "Technical SEO Services",
+    "Local SEO Varanasi",
+    "Meta Ads Specialist India",
+    "Facebook and Instagram Ads Agency",
     "Google Ads Management",
+    "GA4 and Meta Pixel Setup",
+    "High Converting Landing Pages",
     "Shubham Kumar",
     "Arvind Kr. Patel",
   ],
+  alternates: {
+    canonical: siteConfig.url,
+  },
   openGraph: {
     title: `${siteConfig.name} — Web Engineering & Performance Growth`,
     description:
@@ -69,12 +82,44 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    email: siteConfig.email,
+    telephone: "+91-80813-05371",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Lanka",
+      addressLocality: "Varanasi",
+      addressRegion: "UP",
+      addressCountry: "IN",
+    },
+    founder: [
+      { "@type": "Person", name: "Shubham Kumar" },
+      { "@type": "Person", name: "Arvind Kr. Patel" },
+    ],
+    serviceType: [
+      "Full-Stack Web Development",
+      "E-Commerce Website Development",
+      "Desktop Application Development",
+      "Technical & Local SEO",
+      "Meta Ads Management",
+      "Google Ads Management",
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${jakarta.variable} ${instrument.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-[#F6F5F0] text-[#141517]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <MotionProvider>
           <SmoothScrollProvider>
             <ScrollProgressBar />
