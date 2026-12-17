@@ -46,12 +46,21 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/images/og-preview.jpg",
+        width: 1200,
+        height: 675,
+        alt: `${siteConfig.name} — Freelance Full-Stack Web Development, SEO & Paid Ads`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Web Engineering & Performance Growth`,
     description:
       "Full-stack websites + SEO + Meta & Google Ads by Shubham Kumar and Arvind Kr. Patel.",
+    images: ["/images/og-preview.jpg"],
   },
 };
 
