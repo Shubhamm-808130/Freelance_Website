@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 export default function Footer() {
@@ -5,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#E2E0D8] bg-[#F6F5F0] py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
         <div>
           <p className="text-sm font-semibold text-[#141517]">
             {siteConfig.name} — {siteConfig.tagline}
@@ -15,19 +16,22 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex items-center gap-6 text-xs font-medium text-[#5A5D64]">
-          <a href="#services" className="hover:text-[#141517]">
-            Services
-          </a>
-          <a href="#work" className="hover:text-[#141517]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#5A5D64]">
+          <Link href="/website-development-varanasi" className="hover:text-[#0F523A]">
+            Web Development Varanasi
+          </Link>
+          <Link href="/seo-meta-ads-agency" className="hover:text-[#0F523A]">
+            SEO &amp; Meta/Google Ads
+          </Link>
+          <Link href="/#work" className="hover:text-[#141517]">
             Work
-          </a>
-          <a href="#team" className="hover:text-[#141517]">
+          </Link>
+          <Link href="/#team" className="hover:text-[#141517]">
             Team
-          </a>
-          <a href="#contact" className="hover:text-[#141517]">
+          </Link>
+          <Link href="/#contact" className="hover:text-[#141517]">
             Contact
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

@@ -26,7 +26,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 rounded-full border border-[#E2E0D8] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5A5D64]"
             >
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#0F523A]" />
-              Engineering + Growth Studio · Taking New Projects
+              Varanasi &amp; Worldwide · Engineering + Growth Studio
             </motion.div>
 
             <motion.h1

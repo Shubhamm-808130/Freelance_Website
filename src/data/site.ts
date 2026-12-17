@@ -88,8 +88,8 @@ export const services = {
         detail: "Fast, responsive Next.js sites tailored to convert visitors into inquiries.",
       },
       {
-        name: "Full-Stack Web Applications",
-        detail: "Dashboards, booking systems, client portals, and REST/GraphQL APIs.",
+        name: "Full-Stack Web & Desktop Apps",
+        detail: "Custom dashboards, booking portals, REST APIs, and offline Electron.js desktop software.",
       },
       {
         name: "High-Converting Ad Landing Pages",
@@ -234,6 +234,11 @@ export const faqs: FaqItem[] = [
     question: "How do pricing and payments work?",
     answer:
       "We give you a clear, fixed quote after a free 15-minute discovery call—no hidden fees. Projects typically start with a milestone upfront and the remainder upon launch.",
+  },
+  {
+    question: "Do you work with local businesses in Varanasi as well as remote clients?",
+    answer:
+      "Yes. Based in Lanka, Varanasi (UP), we work in person with local clinics, hotels, stores, and coaching institutes, and remotely with startups and businesses across India and worldwide.",
   },
   {
     question: "Do you provide support after the website goes live?",
