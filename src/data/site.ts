@@ -16,9 +16,38 @@ export interface Project {
   accent: string;
 }
 
+export interface WhyUsItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface ClientProject {
+  id: string;
+  clientName: string;
+  industry: string;
+  location: string;
+  deliverable: string;
+  summary: string;
+  result: string;
+  stack: string[];
+  liveUrl?: string;
+}
+
+export interface ClientReview {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  location: string;
+  service: string;
+  rating: number;
+  quote: string;
 }
 
 export const siteConfig = {
@@ -183,6 +212,37 @@ export const projects: Project[] = [
   },
 ];
 
+// Real Client Projects
+export const clientProjects: ClientProject[] = [
+  {
+    id: "01",
+    clientName: "Focus Aura Digital Studio",
+    industry: "Photography & Studio",
+    location: "Varanasi, UP",
+    deliverable: "Luxury Website + Admin Dashboard",
+    summary:
+      "Built a complete luxury studio website and custom Admin Dashboard where the team manages packages, offers, reels, and client QR codes without any technical knowledge—plus fast mobile/desktop booking and photo access.",
+    result: "Fast Mobile & Desktop · Self-Managed Admin + QR Codes",
+    stack: ["Luxury Website", "Admin Dashboard", "QR Client Access", "Booking"],
+    liveUrl: "https://focusaurastudio.vercel.app/",
+  },
+];
+
+// Real Client Reviews
+export const clientReviews: ClientReview[] = [
+  {
+    id: "01",
+    name: "Manav Tripathi",
+    role: "Owner",
+    company: "Focus Aura Digital Studio",
+    location: "Varanasi",
+    service: "Website + Admin Dashboard",
+    rating: 5,
+    quote:
+      "AS Digital Web ne humare studio (Focus Aura Digital Studio) ke liye ek complete luxury website aur Admin Dashboard banaya hai. Ab hum khud bina kisi technical knowledge ke packages, offers, reels, aur client QR codes manage kar paate hain. Website mobile aur desktop dono par bahut smooth aur fast chalti hai — clients ko bhi booking aur photo access karna kaafi pasand aa raha hai. Full paisa vasool aur trustworthy kaam!",
+  },
+];
+
 export const processSteps = [
   {
     step: "01",
@@ -211,6 +271,45 @@ export const processSteps = [
     title: "Launch & Lead Generation",
     description:
       "We deploy to global edge servers for instant load speeds and launch targeted Google & Meta campaigns to bring in inquiries.",
+  },
+];
+
+export const whyUsItems: WhyUsItem[] = [
+  {
+    id: "01",
+    title: "Code + Growth Under One Roof",
+    description:
+      "Most agencies either code or run ads. We pair custom Full-Stack Engineering with SEO, Meta Ads, and Google Ads so your site is built to convert traffic from day one.",
+  },
+  {
+    id: "02",
+    title: "Sub-Second Speed (95+ Lighthouse)",
+    description:
+      "No slow WordPress templates or bloated plugins. Hand-coded Next.js, React, and Node.js builds that load fast and keep ad bounce rates low.",
+  },
+  {
+    id: "03",
+    title: "Direct Founder Access",
+    description:
+      "You talk directly to Shubham Kumar (Engineering) and Arvind Kr. Patel (SEO & Ads)—zero middlemen, zero miscommunication.",
+  },
+  {
+    id: "04",
+    title: "Tracking & SEO Baked In",
+    description:
+      "GA4, Google Tag Manager, Meta Pixel, Schema markup, and clean sitemaps are wired into the build before launch—never bolted on later.",
+  },
+  {
+    id: "05",
+    title: "Self-Managed Dashboards & Offline Apps",
+    description:
+      "Need an easy Admin Panel (like Focus Aura Digital Studio) or offline GST billing software? We build custom tools you own with zero monthly lock-in.",
+  },
+  {
+    id: "06",
+    title: "Transparent Scope & Fast Turnaround",
+    description:
+      "Clear timelines, fixed milestone quotes after a free 15-min call, and reliable post-launch support without surprise retainers.",
   },
 ];
 

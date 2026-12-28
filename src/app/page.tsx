@@ -1,9 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import TechStackSphere from "@/components/TechStackSphere";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
+import ClientProjects from "@/components/ClientProjects";
+import ClientReviews from "@/components/ClientReviews";
 import Process from "@/components/Process";
 import Team from "@/components/Team";
+import WhyUs from "@/components/WhyUs";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -15,10 +19,14 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <TechStackSphere />
         <Services />
         <Projects />
+        <ClientProjects />
+        <ClientReviews />
         <Process />
         <Team />
+        <WhyUs />
         <FAQ />
         <Contact />
       </main>
