@@ -84,31 +84,41 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo.jpg`,
-    image: `${siteConfig.url}/images/og-preview.jpg`,
-    email: siteConfig.email,
-    telephone: "+91-80813-05371",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Lanka",
-      addressLocality: "Varanasi",
-      addressRegion: "UP",
-      addressCountry: "IN",
-    },
-    founder: [
-      { "@type": "Person", name: "Shubham Kumar" },
-      { "@type": "Person", name: "Arvind Kr. Patel" },
-    ],
-    serviceType: [
-      "Full-Stack Web Development",
-      "E-Commerce Website Development",
-      "Desktop Application Development",
-      "Technical & Local SEO",
-      "Meta Ads Management",
-      "Google Ads Management",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: siteConfig.name,
+        alternateName: ["AS Digital Web", "asdigitalweb"],
+        url: `${siteConfig.url}/`,
+      },
+      {
+        "@type": "ProfessionalService",
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/images/logo.jpg`,
+        image: `${siteConfig.url}/images/og-preview.jpg`,
+        email: siteConfig.email,
+        telephone: "+91-80813-05371",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Lanka",
+          addressLocality: "Varanasi",
+          addressRegion: "UP",
+          addressCountry: "IN",
+        },
+        founder: [
+          { "@type": "Person", name: "Shubham Kumar" },
+          { "@type": "Person", name: "Arvind Kr. Patel" },
+        ],
+        serviceType: [
+          "Full-Stack Web Development",
+          "E-Commerce Website Development",
+          "Desktop Application Development",
+          "Technical & Local SEO",
+          "Meta Ads Management",
+          "Google Ads Management",
+        ],
+      },
     ],
   };
 
