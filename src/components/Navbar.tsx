@@ -94,8 +94,9 @@ export default function Navbar() {
           })}
           <Link
             href="/audit"
-            className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium text-[#A3A6AE] transition-colors hover:text-[#F6F5F0] lg:px-3 lg:text-sm"
+            className="ml-1 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#7CC4A5]/40 bg-[#0F523A] px-3.5 py-1.5 text-xs font-semibold text-[#F6F5F0] shadow-sm transition-colors hover:bg-[#7CC4A5] hover:text-[#141517] lg:text-sm"
           >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7CC4A5]" />
             Free Audit
           </Link>
           <a
