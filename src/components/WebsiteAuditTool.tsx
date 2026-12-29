@@ -241,10 +241,17 @@ export default function WebsiteAuditTool() {
     void runAudit(urlInput);
   };
 
+  const severityOrder: Record<AuditSeverity, number> = {
+    critical: 0,
+    warning: 1,
+    pass: 2,
+  };
+
   const filteredChecks = report
-    ? filter === "all"
-      ? report.checks
-      : report.checks.filter((c) => c.severity === filter)
+    ? (filter === "all"
+        ? [...report.checks]
+        : report.checks.filter((c) => c.severity === filter)
+      ).sort((a, b) => severityOrder[a.severity] - severityOrder[b.severity])
     : [];
 
   const handleCopyReport = async () => {
@@ -328,22 +335,22 @@ export default function WebsiteAuditTool() {
           <button
             type="button"
             onClick={() => {
-              setUrlInput("https://asdigitalweb.pages.dev");
-              void runAudit("https://asdigitalweb.pages.dev");
+              setUrlInput("https://example.com");
+              void runAudit("https://example.com");
             }}
             className="rounded-full border border-[#D4D1C7] bg-white px-4 py-1.5 text-xs font-semibold text-[#141517] transition-colors hover:border-[#141517]"
           >
-            asdigitalweb.pages.dev
+            example.com
           </button>
           <button
             type="button"
             onClick={() => {
-              setUrlInput("https://focusaurastudio.vercel.app");
-              void runAudit("https://focusaurastudio.vercel.app");
+              setUrlInput("https://wikipedia.org");
+              void runAudit("https://wikipedia.org");
             }}
             className="rounded-full border border-[#D4D1C7] bg-white px-4 py-1.5 text-xs font-semibold text-[#141517] transition-colors hover:border-[#141517]"
           >
-            focusaurastudio.vercel.app
+            wikipedia.org
           </button>
         </div>
 
@@ -531,7 +538,7 @@ export default function WebsiteAuditTool() {
           </div>
 
           {/* Individual Check Cards */}
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredChecks.map((check) => {
               const badgeClass =
                 check.severity === "pass"
