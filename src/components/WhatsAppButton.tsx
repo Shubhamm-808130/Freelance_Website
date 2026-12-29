@@ -43,7 +43,7 @@ export default function WhatsAppButton() {
               type="button"
               onClick={() => setShowBubble(false)}
               aria-label="Dismiss chat prompt"
-              className="absolute -top-2 -right-2 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-[#141517] text-[11px] font-bold text-white shadow transition-colors hover:bg-[#0F523A]"
+              className="absolute -top-2 -right-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-[#141517] text-xs font-bold text-[#F6F5F0] shadow transition-colors hover:bg-[#0F523A]"
             >
               ×
             </button>
@@ -74,7 +74,7 @@ export default function WhatsAppButton() {
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition-transform duration-300 hover:scale-110"
+          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#F6F5F0] shadow-xl transition-transform duration-300 hover:scale-110"
         >
           {/* Sonar radiation rings */}
           <span

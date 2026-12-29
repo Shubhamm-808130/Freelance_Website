@@ -88,7 +88,7 @@ export default function ClientReviews() {
                 setFeedback("");
                 setModalOpen(true);
               }}
-              className="rounded-full bg-[#141517] px-5 py-2 text-xs font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0F523A]"
+              className="rounded-full bg-[#141517] px-4 py-1.5 text-xs font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0F523A]"
             >
               + Write a Review
             </button>
@@ -131,7 +131,7 @@ export default function ClientReviews() {
                         >
                           {"★".repeat(review.rating)}
                         </div>
-                        <span className="rounded-full bg-[#F6F5F0] px-2.5 py-1 font-mono text-[11px] text-[#5A5D64]">
+                        <span className="rounded-full bg-[#F6F5F0] px-2.5 py-1 font-mono text-xs text-[#5A5D64]">
                           {review.service}
                         </span>
                       </div>
@@ -199,7 +199,7 @@ export default function ClientReviews() {
                   type="button"
                   onClick={() => setModalOpen(false)}
                   aria-label="Close review form"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F5F0] text-lg text-[#141517] transition-colors hover:bg-[#141517] hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F5F0] text-lg text-[#141517] transition-colors hover:bg-[#141517] hover:text-[#F6F5F0]"
                 >
                   ×
                 </button>
@@ -323,7 +323,7 @@ export default function ClientReviews() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="w-full rounded-full bg-[#0F523A] px-6 py-3 text-sm font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0A3D2B] disabled:opacity-60"
+                  className="w-full rounded-full bg-[#0F523A] px-6 py-3.5 text-sm font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0A3D2B] disabled:opacity-60"
                 >
                   {status === "submitting" ? "Submitting..." : "Submit Review"}
                 </button>

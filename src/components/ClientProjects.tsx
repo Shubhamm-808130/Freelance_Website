@@ -72,7 +72,7 @@ export default function ClientProjects() {
 
                     <div className="mt-6 border-t border-[#E2E0D8] pt-5">
                       <div className="mb-4 rounded-xl bg-[#F6F5F0] px-3.5 py-2.5">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[#5A5D64]">
+                        <p className="font-mono text-xs uppercase tracking-wider text-[#5A5D64]">
                           Outcome
                         </p>
                         <p className="mt-0.5 text-sm font-semibold text-[#0F523A]">
@@ -84,7 +84,7 @@ export default function ClientProjects() {
                         {item.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-[#E2E0D8] bg-white px-2 py-0.5 font-mono text-[11px] text-[#141517]"
+                            className="rounded-md border border-[#E2E0D8] bg-white px-2 py-0.5 font-mono text-xs text-[#141517]"
                           >
                             {tech}
                           </span>

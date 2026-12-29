@@ -47,7 +47,7 @@ export default function Team() {
 
                     <div>
                       <span
-                        className={`inline-block rounded-full px-3 py-1 font-mono text-[11px] font-medium ${
+                        className={`inline-block rounded-full px-3 py-1 font-mono text-xs font-medium ${
                           idx === 0
                             ? "bg-[#0F523A]/10 text-[#0F523A]"
                             : "bg-[#C8552E]/10 text-[#C8552E]"

@@ -68,7 +68,7 @@ export default function Hero() {
             >
               {heroChecks.map((item) => (
                 <span key={item} className="inline-flex items-center gap-2">
-                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#0F523A]/15 text-[10px] font-bold text-[#0F523A]">
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#0F523A]/15 text-xs font-bold text-[#0F523A]">
                     ✓
                   </span>
                   {item}
@@ -133,7 +133,7 @@ export default function Hero() {
             {[...capabilitiesMarquee, ...capabilitiesMarquee].map((cap, i) => (
               <span
                 key={`${cap}-${i}`}
-                className="inline-flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-wider text-[#5A5D64]"
+                className="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wide text-[#5A5D64]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0F523A]" />
                 {cap}

@@ -88,7 +88,7 @@ export default function Projects() {
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                     isSelected
                       ? "bg-[#141517] text-[#F6F5F0]"
-                      : "border border-[#D4D1C7] bg-white text-[#5A5D64] hover:border-[#141517] hover:text-[#141517]"
+                      : "border border-[#D4D1C7] bg-white text-[#141517] hover:border-[#141517]"
                   }`}
                 >
                   {cat}
@@ -159,7 +159,7 @@ export default function Projects() {
                                 openVideo(project, project.videoUrl!, project.videoLabel)
                               }
                               aria-label={`Play demo video for ${project.title}`}
-                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur-md transition-transform hover:scale-110 hover:bg-white hover:text-[#141517]"
+                              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/25 text-[#F6F5F0] backdrop-blur-md transition-transform hover:scale-110 hover:bg-white hover:text-[#141517]"
                             >
                               ▶
                             </button>
@@ -201,7 +201,7 @@ export default function Projects() {
                                       project.videoLabel
                                     )
                                   }
-                                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F523A] transition-transform group-hover:translate-x-0.5"
+                                  className="inline-flex items-center gap-1.5 rounded-full bg-[#141517] px-4 py-1.5 text-xs font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0F523A]"
                                 >
                                   {project.videoLabel || "Watch Demo"}{" "}
                                   <span aria-hidden="true">▶</span>
@@ -216,7 +216,7 @@ export default function Projects() {
                                         project.secondaryVideoLabel || "Admin Demo"
                                       )
                                     }
-                                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4D1C7] px-3 py-1 text-xs font-semibold text-[#141517] transition-colors hover:border-[#0F523A] hover:text-[#0F523A]"
+                                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4D1C7] bg-white px-4 py-1.5 text-xs font-semibold text-[#141517] transition-colors hover:border-[#141517]"
                                   >
                                     {project.secondaryVideoLabel || "Admin Demo"}{" "}
                                     <span aria-hidden="true">▶</span>
@@ -276,7 +276,7 @@ export default function Projects() {
             >
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-[#F6F5F0]">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#7CC4A5]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#7CC4A5]">
                     {activeVideo.category} Demo
                   </p>
                   <h3 className="text-base font-semibold">
@@ -287,7 +287,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => setActiveVideo(null)}
                   aria-label="Close video"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-lg text-white transition-colors hover:bg-white/20"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-lg text-[#F6F5F0] transition-colors hover:bg-white/20"
                 >
                   ×
                 </button>

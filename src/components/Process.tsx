@@ -29,7 +29,7 @@ export default function Process() {
                   <span className="font-mono text-sm font-medium text-[#7CC4A5]">
                     {item.step}
                   </span>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-[#E2E0D8]">
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs text-[#F6F5F0]">
                     {item.timeline}
                   </span>
                 </div>

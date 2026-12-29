@@ -150,7 +150,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-[#E2E0D8]"
+                    className="block text-sm font-medium text-[#F6F5F0]"
                   >
                     Your Name
                   </label>
@@ -160,13 +160,13 @@ export default function Contact() {
                     type="text"
                     required
                     placeholder="Rahul Sharma"
-                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#767A82] outline-none transition-colors focus:border-[#7CC4A5]"
+                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#A3A6AE] outline-none transition-colors focus:border-[#7CC4A5]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-[#E2E0D8]"
+                    className="block text-sm font-medium text-[#F6F5F0]"
                   >
                     Email Address
                   </label>
@@ -176,7 +176,7 @@ export default function Contact() {
                     type="email"
                     required
                     placeholder="rahul@company.com"
-                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#767A82] outline-none transition-colors focus:border-[#7CC4A5]"
+                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#A3A6AE] outline-none transition-colors focus:border-[#7CC4A5]"
                   />
                 </div>
               </div>
@@ -185,7 +185,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="phone"
-                    className="block text-sm font-medium text-[#E2E0D8]"
+                    className="block text-sm font-medium text-[#F6F5F0]"
                   >
                     Contact / WhatsApp Number
                   </label>
@@ -195,14 +195,14 @@ export default function Contact() {
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
-                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#767A82] outline-none transition-colors focus:border-[#7CC4A5]"
+                    className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#A3A6AE] outline-none transition-colors focus:border-[#7CC4A5]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="service"
-                    className="block text-sm font-medium text-[#E2E0D8]"
+                    className="block text-sm font-medium text-[#F6F5F0]"
                   >
                     What do you need help with?
                   </label>
@@ -230,7 +230,7 @@ export default function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="details"
-                  className="block text-sm font-medium text-[#E2E0D8]"
+                  className="block text-sm font-medium text-[#F6F5F0]"
                 >
                   Project Details
                 </label>
@@ -240,7 +240,7 @@ export default function Contact() {
                   rows={4}
                   required
                   placeholder="Tell us about your business, goals, and timeline..."
-                  className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#767A82] outline-none transition-colors focus:border-[#7CC4A5]"
+                  className="mt-2 w-full rounded-lg border border-white/15 bg-[#1C1E22] px-4 py-2.5 text-sm text-[#F6F5F0] placeholder:text-[#A3A6AE] outline-none transition-colors focus:border-[#7CC4A5]"
                 />
               </div>
 

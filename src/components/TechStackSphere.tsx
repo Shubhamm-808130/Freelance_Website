@@ -30,27 +30,27 @@ interface TechCard {
 }
 
 const techCards: TechCard[] = [
-  { name: "HTML5", bg: "#E44D26", fg: "#FFFFFF", icon: "html" },
-  { name: "CSS3", bg: "#264DE4", fg: "#FFFFFF", icon: "css" },
+  { name: "HTML5", bg: "#E44D26", fg: "#F6F5F0", icon: "html" },
+  { name: "CSS3", bg: "#264DE4", fg: "#F6F5F0", icon: "css" },
   { name: "JavaScript", bg: "#F7DF1E", fg: "#141517", icon: "js" },
-  { name: "TypeScript", bg: "#3178C6", fg: "#FFFFFF", icon: "ts" },
-  { name: "React", bg: "#0E2A38", fg: "#61DAFB", icon: "react" },
-  { name: "Next.js", bg: "#1E2024", fg: "#FFFFFF", icon: "next" },
-  { name: "Tailwind CSS", bg: "#0F3443", fg: "#38BDF8", icon: "tailwind" },
-  { name: "Node.js", bg: "#1F3D24", fg: "#83CD29", icon: "node" },
+  { name: "TypeScript", bg: "#3178C6", fg: "#F6F5F0", icon: "ts" },
+  { name: "React", bg: "#0E2A38", fg: "#F6F5F0", icon: "react" },
+  { name: "Next.js", bg: "#1E2024", fg: "#F6F5F0", icon: "next" },
+  { name: "Tailwind CSS", bg: "#0F3443", fg: "#F6F5F0", icon: "tailwind" },
+  { name: "Node.js", bg: "#1F3D24", fg: "#F6F5F0", icon: "node" },
   { name: "Express.js", bg: "#27272A", fg: "#F6F5F0", icon: "express" },
-  { name: "PHP", bg: "#4F5B93", fg: "#FFFFFF", icon: "php" },
-  { name: "MySQL", bg: "#00546B", fg: "#F29111", icon: "mysql" },
-  { name: "SQLite", bg: "#0A3D62", fg: "#82CCDD", icon: "sqlite" },
-  { name: "Electron.js", bg: "#1B2838", fg: "#9FEAF9", icon: "electron" },
+  { name: "PHP", bg: "#4F5B93", fg: "#F6F5F0", icon: "php" },
+  { name: "MySQL", bg: "#00546B", fg: "#F6F5F0", icon: "mysql" },
+  { name: "SQLite", bg: "#0A3D62", fg: "#F6F5F0", icon: "sqlite" },
+  { name: "Electron.js", bg: "#1B2838", fg: "#F6F5F0", icon: "electron" },
   { name: "SEO", bg: "#0F523A", fg: "#F6F5F0", icon: "seo" },
-  { name: "Meta Ads", bg: "#0668E1", fg: "#FFFFFF", icon: "meta" },
-  { name: "Google Ads", bg: "#C8552E", fg: "#FFFFFF", icon: "google" },
+  { name: "Meta Ads", bg: "#0668E1", fg: "#F6F5F0", icon: "meta" },
+  { name: "Google Ads", bg: "#C8552E", fg: "#F6F5F0", icon: "google" },
 ];
 
 function TechLogo({ icon, color }: { icon: TechCard["icon"]; color: string }) {
   const boxBg =
-    color === "#FFFFFF" || color === "#F6F5F0"
+    color === "#F6F5F0"
       ? "rgba(255,255,255,0.14)"
       : "rgba(0,0,0,0.14)";
 
@@ -405,7 +405,7 @@ export default function TechStackSphere() {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#7CC4A5]">
+            <p className="font-mono text-xs font-medium tracking-wide text-[#7CC4A5]">
               Tech Stack &amp; Skills
             </p>
             <h2 className="mt-2.5 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -429,10 +429,10 @@ export default function TechStackSphere() {
               key={opt.id}
               type="button"
               onClick={() => handleModeChange(opt.id)}
-              className={`rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold tracking-wider transition-all sm:px-4 ${
+              className={`rounded-full px-4 py-1.5 font-mono text-xs font-semibold tracking-wider transition-all ${
                 active
                   ? "bg-[#F6F5F0] text-[#141517] shadow"
-                  : "text-[#A3A6AE] hover:text-white"
+                  : "text-[#A3A6AE] hover:text-[#F6F5F0]"
               }`}
             >
               {opt.label}
