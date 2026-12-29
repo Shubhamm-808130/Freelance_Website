@@ -6,6 +6,8 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import {
   analyzeHtmlDocument,
+  buildFixReportMarkdown,
+  computeCategoryScore,
   computeGrade,
   normalizeAuditUrl,
   type AuditCheck,
@@ -118,6 +120,7 @@ export default function WebsiteAuditTool() {
   const [error, setError] = useState("");
   const [report, setReport] = useState<AuditReport | null>(null);
   const [filter, setFilter] = useState<FilterTab>("all");
+  const [copied, setCopied] = useState(false);
 
   const runAudit = useCallback(async (rawUrl: string) => {
     const normalized = normalizeAuditUrl(rawUrl);
@@ -183,6 +186,12 @@ export default function WebsiteAuditTool() {
       const warningCount = checks.filter((c) => c.severity === "warning").length;
       const passCount = checks.filter((c) => c.severity === "pass").length;
 
+      const doc = new DOMParser().parseFromString(htmlResult.html, "text/html");
+      const bodyText = (doc.body?.textContent || "").trim();
+      const wordCount = bodyText ? bodyText.split(/\s+/).length : 0;
+      const imageCount = doc.querySelectorAll("img").length;
+      const htmlSizeKb = Math.max(1, Math.round(htmlResult.html.length / 1024));
+
       setReport({
         url: htmlResult.finalUrl,
         analyzedAt: new Date().toLocaleTimeString([], {
@@ -193,6 +202,9 @@ export default function WebsiteAuditTool() {
         grade: computeGrade(overallScore),
         ttfbMs: htmlResult.ttfbMs,
         httpStatus: htmlResult.status,
+        htmlSizeKb,
+        wordCount,
+        imageCount,
         checks,
         vitals,
         counts: {
@@ -234,6 +246,32 @@ export default function WebsiteAuditTool() {
       ? report.checks
       : report.checks.filter((c) => c.severity === filter)
     : [];
+
+  const handleCopyReport = async () => {
+    if (!report) return;
+    const md = buildFixReportMarkdown(report);
+    await navigator.clipboard.writeText(md);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleDownloadReport = () => {
+    if (!report) return;
+    const md = buildFixReportMarkdown(report);
+    const hostname = report.url
+      .replace(/^https?:\/\//, "")
+      .replace(/[^a-z0-9.-]/gi, "-")
+      .replace(/-+$/, "");
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `audit-${hostname || "report"}.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
 
   const whatsappAuditText = report
     ? encodeURIComponent(
@@ -368,19 +406,27 @@ export default function WebsiteAuditTool() {
               {[
                 {
                   label: "Performance",
-                  value: report.vitals.performanceScore,
+                  value:
+                    report.vitals.performanceScore ??
+                    computeCategoryScore(report.checks, "Performance"),
                 },
                 {
                   label: "SEO",
-                  value: report.vitals.seoScore,
+                  value:
+                    report.vitals.seoScore ??
+                    computeCategoryScore(report.checks, "SEO"),
                 },
                 {
                   label: "Accessibility",
-                  value: report.vitals.accessibilityScore,
+                  value:
+                    report.vitals.accessibilityScore ??
+                    computeCategoryScore(report.checks, "Accessibility"),
                 },
                 {
                   label: "Best Practices",
-                  value: report.vitals.bestPracticesScore,
+                  value:
+                    report.vitals.bestPracticesScore ??
+                    computeCategoryScore(report.checks, "Security"),
                 },
               ].map((cat) => (
                 <div
@@ -389,51 +435,49 @@ export default function WebsiteAuditTool() {
                 >
                   <p className="text-xs text-[#A3A6AE]">{cat.label}</p>
                   <p className="mt-2 text-2xl font-bold text-[#F6F5F0]">
-                    {cat.value !== null ? `${cat.value}` : "—"}
+                    {cat.value}
+                    <span className="text-xs font-normal text-[#A3A6AE]">
+                      /100
+                    </span>
                   </p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Core Web Vitals Strip */}
-          {(report.ttfbMs !== null ||
-            report.vitals.lcp ||
-            report.vitals.fcp ||
-            report.vitals.cls) && (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                {
-                  label: "Server TTFB",
-                  val: report.ttfbMs !== null ? `${report.ttfbMs} ms` : "—",
-                },
-                {
-                  label: "First Contentful Paint",
-                  val: report.vitals.fcp || "—",
-                },
-                {
-                  label: "Largest Contentful Paint",
-                  val: report.vitals.lcp || "—",
-                },
-                {
-                  label: "Cumulative Layout Shift",
-                  val: report.vitals.cls || "—",
-                },
-              ].map((m) => (
-                <div
-                  key={m.label}
-                  className="rounded-2xl border border-[#E2E0D8] bg-white p-4"
-                >
-                  <p className="font-mono text-xs text-[#5A5D64]">{m.label}</p>
-                  <p className="mt-1.5 text-lg font-semibold text-[#141517]">
-                    {m.val}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+          {/* Page Metrics & Core Web Vitals Strip */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              {
+                label: "Server TTFB",
+                val: report.ttfbMs !== null ? `${report.ttfbMs} ms` : "Checked",
+              },
+              {
+                label: report.vitals.fcp ? "First Contentful Paint" : "HTML Size",
+                val: report.vitals.fcp || `${report.htmlSizeKb} KB`,
+              },
+              {
+                label: report.vitals.lcp ? "Largest Contentful Paint" : "Word Count",
+                val: report.vitals.lcp || `${report.wordCount} words`,
+              },
+              {
+                label: report.vitals.cls ? "Cumulative Layout Shift" : "Images Checked",
+                val: report.vitals.cls || `${report.imageCount} images`,
+              },
+            ].map((m) => (
+              <div
+                key={m.label}
+                className="rounded-2xl border border-[#E2E0D8] bg-white p-4"
+              >
+                <p className="font-mono text-xs text-[#5A5D64]">{m.label}</p>
+                <p className="mt-1.5 text-lg font-semibold text-[#141517]">
+                  {m.val}
+                </p>
+              </div>
+            ))}
+          </div>
 
-          {/* Filter Tabs */}
+          {/* Filter Tabs + Copy / Download Actions */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               {(
@@ -466,6 +510,23 @@ export default function WebsiteAuditTool() {
                   </button>
                 );
               })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyReport}
+                className="rounded-full border border-[#D4D1C7] bg-white px-4 py-1.5 text-xs font-semibold text-[#141517] transition-colors hover:border-[#141517]"
+              >
+                {copied ? "Copied Fix Prompt ✓" : "Copy Fix Prompt"}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadReport}
+                className="rounded-full bg-[#141517] px-4 py-1.5 text-xs font-semibold text-[#F6F5F0] transition-colors hover:bg-[#0F523A]"
+              >
+                Download Report (.md) ↓
+              </button>
             </div>
           </div>
 

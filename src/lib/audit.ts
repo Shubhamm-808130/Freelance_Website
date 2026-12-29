@@ -31,6 +31,9 @@ export interface AuditReport {
   grade: string;
   ttfbMs: number | null;
   httpStatus: number | null;
+  htmlSizeKb: number;
+  wordCount: number;
+  imageCount: number;
   checks: AuditCheck[];
   vitals: CoreWebVitals;
   counts: {
@@ -40,6 +43,51 @@ export interface AuditReport {
     pass: number;
   };
   source: "server" | "fallback" | "pagespeed-only";
+}
+
+export function computeCategoryScore(
+  checks: AuditCheck[],
+  category: AuditCategory
+): number {
+  const matching = checks.filter((c) => c.category === category);
+  if (matching.length === 0) return 100;
+  const pts = matching.reduce((s, c) => s + c.points, 0);
+  const max = matching.reduce((s, c) => s + c.maxPoints, 0);
+  return max > 0 ? Math.round((pts / max) * 100) : 100;
+}
+
+export function buildFixReportMarkdown(report: AuditReport): string {
+  const issues = report.checks.filter((c) => c.severity !== "pass");
+  const lines: string[] = [
+    `# Website Audit Report — ${report.url}`,
+    `- **Overall Score:** ${report.overallScore}/100 (Grade ${report.grade})`,
+    `- **Audited At:** ${report.analyzedAt}`,
+    `- **Summary:** ${report.counts.pass} passed, ${report.counts.warning} warnings, ${report.counts.critical} critical`,
+    "",
+    "## Category Scores",
+    `- Performance: ${report.vitals.performanceScore ?? computeCategoryScore(report.checks, "Performance")}/100`,
+    `- SEO: ${report.vitals.seoScore ?? computeCategoryScore(report.checks, "SEO")}/100`,
+    `- Accessibility: ${report.vitals.accessibilityScore ?? computeCategoryScore(report.checks, "Accessibility")}/100`,
+    `- Best Practices / Security: ${report.vitals.bestPracticesScore ?? computeCategoryScore(report.checks, "Security")}/100`,
+    "",
+  ];
+
+  if (issues.length === 0) {
+    lines.push("## Issues Found", "No critical issues or warnings detected!");
+  } else {
+    lines.push("## Issues to Fix", "");
+    issues.forEach((item, idx) => {
+      lines.push(
+        `### ${idx + 1}. [${item.severity.toUpperCase()}] ${item.title} (${item.metric})`,
+        `- **Category:** ${item.category}`,
+        ...(item.excerpt ? [`- **Current Value:** \`${item.excerpt}\``] : []),
+        `- **How to Fix:** ${item.actionItem}`,
+        ""
+      );
+    });
+  }
+
+  return lines.join("\n");
 }
 
 export function normalizeAuditUrl(input: string): string | null {

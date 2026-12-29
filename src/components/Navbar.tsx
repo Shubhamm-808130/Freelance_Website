@@ -53,7 +53,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#141517]/95 px-4 py-2 text-[#F6F5F0] shadow-lg backdrop-blur-md sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-base font-bold tracking-tight"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-tight"
         >
           <Image
             src="/images/logo.jpg"
@@ -94,7 +94,7 @@ export default function Navbar() {
           })}
           <Link
             href="/audit"
-            className="ml-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-[#7CC4A5] transition-colors hover:text-[#F6F5F0]"
+            className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-medium text-[#A3A6AE] transition-colors hover:text-[#F6F5F0] lg:px-3 lg:text-sm"
           >
             Free Audit
           </Link>
@@ -102,20 +102,11 @@ export default function Navbar() {
             href={siteConfig.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-[#A3A6AE] transition-colors hover:text-[#F6F5F0]"
+            className="ml-1 inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-[#7CC4A5] transition-colors hover:text-[#F6F5F0]"
           >
             Portfolio <span aria-hidden="true">↗</span>
           </a>
         </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/#contact"
-            className="rounded-full bg-[#F6F5F0] px-5 py-2 text-sm font-semibold text-[#141517] transition-all hover:bg-[#7CC4A5] hover:text-[#141517]"
-          >
-            Let&apos;s Discuss →
-          </Link>
-        </div>
 
         <button
           type="button"
@@ -154,7 +145,7 @@ export default function Navbar() {
             <Link
               href="/audit"
               onClick={() => setOpen(false)}
-              className="px-3 py-2 text-base font-medium text-[#7CC4A5]"
+              className="rounded-xl px-3 py-2 text-base font-medium text-[#F6F5F0]"
             >
               Free Audit
             </Link>
@@ -163,17 +154,10 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="px-3 py-2 text-base font-medium text-[#A3A6AE]"
+              className="px-3 py-2 text-base font-medium text-[#7CC4A5]"
             >
               Portfolio ↗
             </a>
-            <Link
-              href="/#contact"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex justify-center rounded-full bg-[#0F523A] px-5 py-2.5 text-sm font-semibold text-[#F6F5F0]"
-            >
-              Let&apos;s Discuss →
-            </Link>
           </div>
         </div>
       )}
