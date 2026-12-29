@@ -181,7 +181,7 @@ function TechLogo({ icon, color }: { icon: TechCard["icon"]; color: string }) {
 
   return (
     <div
-      className="flex h-12 w-12 items-center justify-center rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl"
+      className="flex h-9 w-9 items-center justify-center rounded-xl sm:h-14 sm:w-14 sm:rounded-2xl"
       style={{ backgroundColor: boxBg, color }}
     >
       {renderSvg()}
@@ -291,6 +291,7 @@ function normalizeAngle(deg: number): number {
 export default function TechStackSphere() {
   const [mode, setMode] = useState<SphereMode>("sphere");
   const [isMorphing, setIsMorphing] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [cardOrder, setCardOrder] = useState<number[]>(() =>
     Array.from({ length: techCards.length }, (_, idx) => idx)
   );
@@ -303,11 +304,17 @@ export default function TechStackSphere() {
   const morphTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    // Shuffle sphere slots on client mount after hydration
+    // Shuffle sphere slots & detect mobile viewport on client mount after hydration
+    const updateSize = () => setIsMobile(window.innerWidth < 640);
     const frameId = requestAnimationFrame(() => {
       setCardOrder(shuffleOrder(techCards.length));
+      updateSize();
     });
-    return () => cancelAnimationFrame(frameId);
+    window.addEventListener("resize", updateSize);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("resize", updateSize);
+    };
   }, []);
 
   const handleModeChange = (nextMode: SphereMode) => {
@@ -390,11 +397,13 @@ export default function TechStackSphere() {
   };
 
   const total = techCards.length;
+  const sphereRadius = isMobile ? 145 : 245;
+  const minDistance = isMobile ? 102 : 160;
   const spherePositions = computeSpherePositions(
     cardOrder,
     rotation.time,
-    245,
-    160
+    sphereRadius,
+    minDistance
   );
 
   return (
@@ -415,8 +424,8 @@ export default function TechStackSphere() {
         </Reveal>
       </div>
 
-      {/* Right-side vertically centered switch control */}
-      <div className="absolute right-4 top-1/2 z-20 flex -translate-y-1/2 flex-col items-stretch gap-1 rounded-2xl border border-white/15 bg-[#141517]/80 p-1.5 backdrop-blur-md sm:right-8 lg:right-12">
+      {/* Centered on mobile below heading; right-side vertically centered on desktop */}
+      <div className="relative z-20 mx-auto mt-6 flex w-fit flex-row items-center gap-1 rounded-full border border-white/15 bg-[#141517]/85 p-1.5 backdrop-blur-md sm:absolute sm:right-8 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2 sm:flex-col sm:items-stretch sm:rounded-2xl lg:right-12">
         {(
           [
             { id: "sphere", label: "SPHERE" },
@@ -447,7 +456,7 @@ export default function TechStackSphere() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative mt-6 flex h-[540px] w-full cursor-grab items-center justify-center overflow-hidden select-none active:cursor-grabbing sm:h-[640px]"
+        className="relative mt-4 flex h-[430px] w-full cursor-grab items-center justify-center overflow-hidden select-none active:cursor-grabbing sm:mt-6 sm:h-[640px]"
         style={{ perspective: "1400px", touchAction: "pan-y" }}
       >
         <div
@@ -481,8 +490,8 @@ export default function TechStackSphere() {
               ((i * angleStep + rotation.arc) % totalSpan + totalSpan) % totalSpan;
             const centeredAngle = rawAngle - totalSpan / 2;
             const rad = (centeredAngle * Math.PI) / 180;
-            const arcRadius = 560;
-            const pivotY = 500;
+            const arcRadius = isMobile ? 250 : 560;
+            const pivotY = isMobile ? 235 : 500;
             const arcX = Math.sin(rad) * arcRadius;
             const arcY = pivotY - Math.cos(rad) * arcRadius;
             const isArcActive = Math.abs(centeredAngle) <= 100;
@@ -526,7 +535,7 @@ export default function TechStackSphere() {
                     ? { duration: 1.25, ease: [0.22, 1, 0.36, 1] }
                     : { duration: 0 }
                 }
-                className="absolute flex h-32 w-24 flex-col items-center justify-center gap-3 rounded-2xl border border-white/15 p-3 shadow-2xl sm:h-36 sm:w-28 sm:p-4"
+                className="absolute flex h-24 w-20 flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 p-2 shadow-2xl sm:h-36 sm:w-28 sm:gap-3 sm:p-4"
                 style={{
                   backgroundColor: card.bg,
                   color: card.fg,
