@@ -8,6 +8,7 @@ import ClientReviews from "@/components/ClientReviews";
 import Process from "@/components/Process";
 import Team from "@/components/Team";
 import WhyUs from "@/components/WhyUs";
+import AuditBanner from "@/components/AuditBanner";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -27,6 +28,7 @@ export default function Home() {
         <Process />
         <Team />
         <WhyUs />
+        <AuditBanner />
         <FAQ />
         <Contact />
       </main>

@@ -92,11 +92,17 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/audit"
+            className="ml-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-[#7CC4A5] transition-colors hover:text-[#F6F5F0]"
+          >
+            Free Audit
+          </Link>
           <a
             href={siteConfig.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-[#7CC4A5] transition-colors hover:text-[#F6F5F0]"
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium text-[#A3A6AE] transition-colors hover:text-[#F6F5F0]"
           >
             Portfolio <span aria-hidden="true">↗</span>
           </a>
@@ -145,12 +151,19 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              href="/audit"
+              onClick={() => setOpen(false)}
+              className="px-3 py-2 text-base font-medium text-[#7CC4A5]"
+            >
+              Free Audit
+            </Link>
             <a
               href={siteConfig.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="px-3 py-2 text-base font-medium text-[#7CC4A5]"
+              className="px-3 py-2 text-base font-medium text-[#A3A6AE]"
             >
               Portfolio ↗
             </a>
