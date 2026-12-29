@@ -26,9 +26,9 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} — Full-Stack Web Development, SEO & Paid Ads Agency`,
+  title: `${siteConfig.name} — Web Development, SEO & Paid Ads Agency`,
   description:
-    "AS DigitalWeb (Lanka, Varanasi) — Shubham Kumar & Arvind Kr. Patel build fast Next.js websites, e-commerce stores, desktop software, and high-ROAS SEO, Meta Ads & Google Ads.",
+    "AS DigitalWeb (Varanasi) builds fast Next.js websites, e-commerce stores, desktop software, and high-ROAS SEO, Meta Ads & Google Ads.",
   keywords: [
     "AS DigitalWeb",
     "Website Developer in Varanasi",
